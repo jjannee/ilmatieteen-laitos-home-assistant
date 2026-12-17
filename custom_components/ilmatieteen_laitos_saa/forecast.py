@@ -10,6 +10,7 @@ from .const import (
     PRECIPITATION_FORMS,
     RAIN_FORMS,
     SLEET_FORMS,
+    SMART_SYMBOLS,
     SNOW_FORMS,
     SYMBOL_SEVERITY,
     SYMBOL_TO_CONDITION,
@@ -61,19 +62,46 @@ def split_precipitation(
     return amount / 2, amount / 2
 
 
-def condition_for(row: dict[str, Any] | None) -> str | None:
-    """Home Assistantin sääolosuhde ennusterivistä."""
+def smart_symbol(row: dict[str, Any] | None) -> tuple[int, bool] | None:
+    """SmartSymbol-koodi ilman yölisäystä ja tieto, onko yö."""
     if row is None:
         return None
+    smart = _int(row.get("SmartSymbol"))
+    if smart is None:
+        return None
+    night = smart > 100
+    code = smart - 100 if night else smart
+    return (code, night) if code in SMART_SYMBOLS else None
+
+
+def severity(row: dict[str, Any] | None) -> int:
+    """Säämerkin vakavuus päiväennusteen olosuhteen valintaan."""
+    sym = smart_symbol(row)
+    if sym is not None:
+        return SMART_SYMBOLS[sym[0]][1]
+    ws3 = _int(row.get("WeatherSymbol3")) if row else None
+    return SYMBOL_SEVERITY.get(ws3, 0) if ws3 is not None else 0
+
+
+def condition_for(row: dict[str, Any] | None, *, allow_night: bool = True) -> str | None:
+    """Home Assistantin sääolosuhde ennusterivistä.
+
+    Ensisijaisesti SmartSymbol, jota myös Ilmatieteen laitoksen verkkosivu
+    käyttää. Varalla karkeampi WeatherSymbol3.
+    """
+    if row is None:
+        return None
+    sym = smart_symbol(row)
+    if sym is not None:
+        code, night = sym
+        condition = SMART_SYMBOLS[code][0]
+        if condition == "sunny" and night and allow_night:
+            return "clear-night"
+        return condition
     symbol = _int(row.get("WeatherSymbol3"))
     if symbol is None:
         return None
-    condition = SYMBOL_TO_CONDITION.get(symbol)
-    if condition == "sunny":
-        smart = _int(row.get("SmartSymbol"))
-        if smart is not None and smart > 100:  # SmartSymbol + 100 = yö
-            return "clear-night"
-    return condition
+    return SYMBOL_TO_CONDITION.get(symbol)
 
 
 class HourlyForecast:
@@ -102,6 +130,9 @@ class HourlyForecast:
                     "rain": rain if precip is not None else None,
                     "snow": snow if precip is not None else None,
                     "form": form,
+                    # Säämerkki ja sademäärä samalta riviltä, jolloin ne
+                    # kuvaavat samaa tuntia (kuten FMI:n sivulla)
+                    "period": nxt if nxt else row,
                 }
             )
 
@@ -141,7 +172,7 @@ class HourlyForecast:
     def _ha_hour(hour: dict[str, Any]) -> dict[str, Any]:
         return {
             "datetime": hour["time"].isoformat(),
-            "condition": condition_for(hour),
+            "condition": condition_for(hour["period"]),
             "native_temperature": hour.get("Temperature"),
             "native_apparent_temperature": _round(hour.get("FeelsLike"), 1),
             "native_dew_point": hour.get("DewPoint"),
@@ -232,19 +263,15 @@ def _daily_condition(
     """Päivän olosuhde.
 
     Lähtökohtana klo 14 tilanne. Jos päiväsaikaan (klo 8–20) sataa vähintään
-    1 mm tai on ukkosta, käytetään päivän vakavinta sääsymbolia.
+    1 mm tai on ukkosta, käytetään päivän vakavinta säämerkkiä.
     """
     daytime = [h for h in hours if 8 <= h["time"].astimezone(tz).hour <= 20] or hours
     day_precip = sum(h["precipitation"] or 0 for h in daytime)
-    symbols = [_int(h.get("WeatherSymbol3")) for h in daytime]
-    symbols = [s for s in symbols if s is not None]
-    worst = max(symbols, key=lambda s: SYMBOL_SEVERITY.get(s, 0), default=None)
-    rep_symbol = _int(representative.get("WeatherSymbol3"))
-    if (
-        worst is not None
-        and (day_precip >= 1.0 or SYMBOL_TO_CONDITION.get(worst) == "lightning-rainy")
-        and SYMBOL_SEVERITY.get(worst, 0) > SYMBOL_SEVERITY.get(rep_symbol or 0, 0)
-    ):
-        return SYMBOL_TO_CONDITION.get(worst)
-    condition = SYMBOL_TO_CONDITION.get(rep_symbol) if rep_symbol is not None else None
-    return condition
+    worst = max(daytime, key=lambda h: severity(h["period"]))
+    rep = representative["period"]
+    worst_condition = condition_for(worst["period"], allow_night=False)
+    if (day_precip >= 1.0 or worst_condition == "lightning-rainy") and severity(
+        worst["period"]
+    ) > severity(rep):
+        return worst_condition
+    return condition_for(rep, allow_night=False)

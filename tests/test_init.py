@@ -73,7 +73,7 @@ async def test_setup_and_states(hass: HomeAssistant, mock_fmi) -> None:
     assert hass.states.get("sensor.fmi_wind_gust").attributes["unit_of_measurement"] == "m/s"
     assert hass.states.get("sensor.fmi_snow").state == "0.0"
     assert hass.states.get("sensor.fmi_precipitation_form").state == "rain"
-    assert hass.states.get("sensor.fmi_weather_description").state == "symbol_3"
+    assert hass.states.get("sensor.fmi_weather_description").state == "symbol_7"
     assert hass.states.get("sensor.fmi_temperature").attributes["forecast"]
     assert hass.states.get("sensor.fmi_obs_temperature").state == "2.1"
     obs = hass.states.get("sensor.fmi_obs_weather")
@@ -83,6 +83,16 @@ async def test_setup_and_states(hass: HomeAssistant, mock_fmi) -> None:
     assert hass.states.get("sensor.fmi_lightning_strikes").state == "2"
     assert hass.states.get("sensor.fmi_sea_level").state == "22.0"
     assert hass.states.get("sensor.fmi_frost_probability").state == "unknown"
+
+    import json
+
+    from custom_components.ilmatieteen_laitos_saa.diagnostics import (
+        async_get_config_entry_diagnostics,
+    )
+
+    diag = await async_get_config_entry_diagnostics(hass, entry)
+    json.dumps(diag, default=str)
+    assert "period" not in diag["forecast"]["current_hour"]
 
     assert await hass.config_entries.async_unload(entry.entry_id)
 

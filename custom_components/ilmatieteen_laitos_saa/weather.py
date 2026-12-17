@@ -71,8 +71,9 @@ class FmiWeather(SingleCoordinatorWeatherEntity[ForecastCoordinator]):
 
     @property
     def condition(self) -> str | None:
-        """Sääolosuhde nyt."""
-        return condition_for(self._now_row)
+        """Sääolosuhde käynnissä olevalle tunnille (kuten sade-sensorit)."""
+        hour = self._hf.hour_at(dt_util.utcnow())
+        return condition_for(hour["period"]) if hour else None
 
     @property
     def native_temperature(self) -> float | None:

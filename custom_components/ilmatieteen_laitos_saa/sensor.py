@@ -33,16 +33,16 @@ from .const import (
     ATTRIBUTE_FORECAST_HOURS,
     PRECIPITATION_FORMS,
     SEA_LEVEL_ATTRIBUTE_HOURS,
-    SYMBOL_TO_CONDITION,
+    SMART_SYMBOLS,
     WAWA_DESCRIPTIONS,
 )
 from .coordinator import FmiConfigEntry
 from .entity import FmiEntity, object_id
-from .forecast import HourlyForecast
+from .forecast import HourlyForecast, smart_symbol
 
 PARALLEL_UPDATES = 0
 
-SYMBOL_OPTIONS = [f"symbol_{code}" for code in SYMBOL_TO_CONDITION]
+SYMBOL_OPTIONS = [f"symbol_{code}" for code in SMART_SYMBOLS]
 FORM_OPTIONS = list(PRECIPITATION_FORMS.values())
 
 
@@ -93,11 +93,9 @@ def _form(hf: HourlyForecast, now: datetime) -> str | None:
 
 
 def _symbol(hf: HourlyForecast, now: datetime) -> str | None:
-    row = hf.data.row_at(now)
-    if row is None or row.get("WeatherSymbol3") is None:
-        return None
-    option = f"symbol_{int(row['WeatherSymbol3'])}"
-    return option if option in SYMBOL_OPTIONS else None
+    hour = hf.hour_at(now)
+    sym = smart_symbol(hour["period"]) if hour else None
+    return f"symbol_{sym[0]}" if sym else None
 
 
 def _sum(hours: int) -> Callable[[HourlyForecast, datetime], Any]:

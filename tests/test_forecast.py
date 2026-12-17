@@ -40,6 +40,11 @@ def test_condition() -> None:
     assert condition_for({"WeatherSymbol3": 31, "SmartSymbol": 37}) == "rainy"
     assert condition_for({"WeatherSymbol3": 1, "SmartSymbol": 101}) == "clear-night"
     assert condition_for({"WeatherSymbol3": 1, "SmartSymbol": 1}) == "sunny"
+    # SmartSymbol näyttää tihkun, vaikka WeatherSymbol3 sanoo pilvistä
+    assert condition_for({"WeatherSymbol3": 3, "SmartSymbol": 111}) == "rainy"
+    assert condition_for({"WeatherSymbol3": 3, "SmartSymbol": 157}) == "snowy"
+    assert condition_for({"WeatherSymbol3": 81, "SmartSymbol": 47}) == "snowy-rainy"
+    # Varalla WeatherSymbol3
     assert condition_for({"WeatherSymbol3": 81}) == "snowy-rainy"
 
 
@@ -48,7 +53,8 @@ def test_ha_forecasts() -> None:
     hourly = hf.ha_hourly(NOW)
     assert len(hourly) == 4
     assert hourly[0]["datetime"] == "2026-12-17T08:00:00+00:00"
-    assert hourly[0]["condition"] == "rainy"
+    # Tunti 08Z: säämerkki ja sade riviltä 09Z (sama tunti, SmartSymbol 7)
+    assert hourly[0]["condition"] == "cloudy"
     assert hourly[0]["precipitation_probability"] == 93
     assert hourly[0]["native_wind_gust_speed"] == 2.8
     daily = hf.ha_daily(NOW, ZoneInfo("Europe/Helsinki"))

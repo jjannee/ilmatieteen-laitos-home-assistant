@@ -31,6 +31,7 @@ async def async_get_config_entry_diagnostics(
             "current_hour": {
                 k: (v.isoformat() if hasattr(v, "isoformat") else v)
                 for k, v in (hf.hour_at(now) or {}).items()
+                if k != "period"
             }
             if hf
             else None,
