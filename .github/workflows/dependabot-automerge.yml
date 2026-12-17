@@ -25,9 +25,9 @@ jobs:
           fi
           echo "Otsikko: $TITLE"
       - if: steps.meta.outputs.minor == 'true'
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - if: steps.meta.outputs.minor == 'true'
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - if: steps.meta.outputs.minor == 'true'
