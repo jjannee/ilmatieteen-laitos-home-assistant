@@ -1,0 +1,201 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ilmatieteen laitos",
+        "description": "Anna ennusteen sijainti. Jos jätät nimen tyhjäksi, käytetään Ilmatieteen laitoksen paikannimeä.",
+        "data": {
+          "name": "Nimi",
+          "latitude": "Leveysaste",
+          "longitude": "Pituusaste"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Yhteys Ilmatieteen laitoksen avoimeen dataan epäonnistui",
+      "no_forecast": "Tälle sijainnille ei saatu ennustetta"
+    },
+    "abort": {
+      "already_configured": "Tämä sijainti on jo lisätty"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Asetukset",
+        "data": {
+          "station_id": "Havaintoasema",
+          "lightning_radius": "Salamahavaintojen säde",
+          "sea_level": "Merivedenkorkeuden ennuste"
+        },
+        "data_description": {
+          "lightning_radius": "Lasketaan tämän etäisyyden sisällä viimeisen tunnin aikana havaitut salamat."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Lämpötila"
+      },
+      "feels_like": {
+        "name": "Tuntuu kuin"
+      },
+      "dew_point": {
+        "name": "Kastepiste"
+      },
+      "humidity": {
+        "name": "Kosteus"
+      },
+      "pressure": {
+        "name": "Ilmanpaine"
+      },
+      "wind_speed": {
+        "name": "Tuulen nopeus"
+      },
+      "wind_gust": {
+        "name": "Puuskat"
+      },
+      "wind_direction": {
+        "name": "Tuulen suunta"
+      },
+      "cloud_coverage": {
+        "name": "Pilvisyys"
+      },
+      "precipitation": {
+        "name": "Sateen intensiteetti"
+      },
+      "rain": {
+        "name": "Vesisade"
+      },
+      "snow": {
+        "name": "Lumisade"
+      },
+      "precipitation_form": {
+        "name": "Sateen olomuoto",
+        "state": {
+          "drizzle": "Tihku",
+          "rain": "Vesi",
+          "sleet": "Räntä",
+          "snow": "Lumi",
+          "freezing_drizzle": "Jäätävä tihku",
+          "freezing_rain": "Jäätävä sade",
+          "hail": "Rakeet",
+          "snow_grains": "Lumijyväset",
+          "ice_pellets": "Jääjyväset"
+        }
+      },
+      "precipitation_probability": {
+        "name": "Sateen todennäköisyys"
+      },
+      "thunder_probability": {
+        "name": "Ukkosen todennäköisyys"
+      },
+      "frost_probability": {
+        "name": "Hallan todennäköisyys"
+      },
+      "severe_frost_probability": {
+        "name": "Kovan hallan todennäköisyys"
+      },
+      "weather_description": {
+        "name": "Sää",
+        "state": {
+          "symbol_1": "Selkeää",
+          "symbol_2": "Puolipilvistä",
+          "symbol_3": "Pilvistä",
+          "symbol_21": "Heikkoja sadekuuroja",
+          "symbol_22": "Sadekuuroja",
+          "symbol_23": "Voimakkaita sadekuuroja",
+          "symbol_31": "Heikkoa vesisadetta",
+          "symbol_32": "Vesisadetta",
+          "symbol_33": "Voimakasta vesisadetta",
+          "symbol_41": "Heikkoja lumikuuroja",
+          "symbol_42": "Lumikuuroja",
+          "symbol_43": "Voimakkaita lumikuuroja",
+          "symbol_51": "Heikkoa lumisadetta",
+          "symbol_52": "Lumisadetta",
+          "symbol_53": "Voimakasta lumisadetta",
+          "symbol_61": "Ukkoskuuroja",
+          "symbol_62": "Voimakkaita ukkoskuuroja",
+          "symbol_63": "Ukkosta",
+          "symbol_64": "Voimakasta ukkosta",
+          "symbol_71": "Heikkoja räntäkuuroja",
+          "symbol_72": "Räntäkuuroja",
+          "symbol_73": "Voimakkaita räntäkuuroja",
+          "symbol_81": "Heikkoa räntäsadetta",
+          "symbol_82": "Räntäsadetta",
+          "symbol_83": "Voimakasta räntäsadetta",
+          "symbol_91": "Utua",
+          "symbol_92": "Sumua"
+        }
+      },
+      "precipitation_3h": {
+        "name": "Sademäärä 3 h"
+      },
+      "precipitation_6h": {
+        "name": "Sademäärä 6 h"
+      },
+      "precipitation_12h": {
+        "name": "Sademäärä 12 h"
+      },
+      "precipitation_24h": {
+        "name": "Sademäärä 24 h"
+      },
+      "obs_temperature": {
+        "name": "Havaittu lämpötila"
+      },
+      "obs_humidity": {
+        "name": "Havaittu kosteus"
+      },
+      "obs_dew_point": {
+        "name": "Havaittu kastepiste"
+      },
+      "obs_pressure": {
+        "name": "Havaittu ilmanpaine"
+      },
+      "obs_wind_speed": {
+        "name": "Havaittu tuulen nopeus"
+      },
+      "obs_wind_gust": {
+        "name": "Havaitut puuskat"
+      },
+      "obs_wind_direction": {
+        "name": "Havaittu tuulen suunta"
+      },
+      "obs_precipitation_intensity": {
+        "name": "Havaittu sateen intensiteetti"
+      },
+      "obs_precipitation_1h": {
+        "name": "Havaittu sademäärä 1 h"
+      },
+      "obs_snow_depth": {
+        "name": "Lumensyvyys"
+      },
+      "obs_visibility": {
+        "name": "Näkyvyys"
+      },
+      "obs_cloud_coverage": {
+        "name": "Havaittu pilvisyys"
+      },
+      "obs_weather": {
+        "name": "Havaittu sää"
+      },
+      "lightning_strikes": {
+        "name": "Salamat"
+      },
+      "lightning_distance": {
+        "name": "Lähin salama"
+      },
+      "lightning_latest": {
+        "name": "Viimeisin salama"
+      },
+      "sea_level": {
+        "name": "Merivedenkorkeus"
+      },
+      "sea_level_n2000": {
+        "name": "Merivedenkorkeus (N2000)"
+      }
+    }
+  }
+}

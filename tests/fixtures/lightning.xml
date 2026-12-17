@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wfs:FeatureCollection timeStamp="2026-12-17T08:30:00Z" numberMatched="1" numberReturned="1" xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:BsWfs="http://xml.fmi.fi/schema/wfs/2.0">
+<wfs:member><BsWfs:BsWfsElement gml:id="BsWfsElement.1.0"><BsWfs:Location><gml:Point gml:id="P0" srsDimension="2"><gml:pos>60.20000 24.98000 </gml:pos></gml:Point></BsWfs:Location><BsWfs:Time>2026-12-17T08:05:00Z</BsWfs:Time><BsWfs:ParameterName>multiplicity</BsWfs:ParameterName><BsWfs:ParameterValue>1</BsWfs:ParameterValue></BsWfs:BsWfsElement></wfs:member>
+<wfs:member><BsWfs:BsWfsElement gml:id="BsWfsElement.1.1"><BsWfs:Location><gml:Point gml:id="P1" srsDimension="2"><gml:pos>60.10000 24.65000 </gml:pos></gml:Point></BsWfs:Location><BsWfs:Time>2026-12-17T08:20:00Z</BsWfs:Time><BsWfs:ParameterName>multiplicity</BsWfs:ParameterName><BsWfs:ParameterValue>2</BsWfs:ParameterValue></BsWfs:BsWfsElement></wfs:member>
+<wfs:member><BsWfs:BsWfsElement gml:id="BsWfsElement.1.2"><BsWfs:Location><gml:Point gml:id="P2" srsDimension="2"><gml:pos>60.90000 24.94000 </gml:pos></gml:Point></BsWfs:Location><BsWfs:Time>2026-12-17T08:25:00Z</BsWfs:Time><BsWfs:ParameterName>multiplicity</BsWfs:ParameterName><BsWfs:ParameterValue>1</BsWfs:ParameterValue></BsWfs:BsWfsElement></wfs:member>
+</wfs:FeatureCollection>

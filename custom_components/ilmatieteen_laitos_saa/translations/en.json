@@ -1,0 +1,201 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Finnish Meteorological Institute",
+        "description": "Enter the location for the forecast. Leave the name empty to use FMI's place name.",
+        "data": {
+          "name": "Name",
+          "latitude": "Latitude",
+          "longitude": "Longitude"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to FMI open data",
+      "no_forecast": "No forecast available for this location"
+    },
+    "abort": {
+      "already_configured": "This location is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "station_id": "Observation station",
+          "lightning_radius": "Lightning radius",
+          "sea_level": "Sea level forecast"
+        },
+        "data_description": {
+          "lightning_radius": "Strikes within this distance during the last hour are counted."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "feels_like": {
+        "name": "Feels like"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "pressure": {
+        "name": "Pressure"
+      },
+      "wind_speed": {
+        "name": "Wind speed"
+      },
+      "wind_gust": {
+        "name": "Wind gust"
+      },
+      "wind_direction": {
+        "name": "Wind direction"
+      },
+      "cloud_coverage": {
+        "name": "Cloud coverage"
+      },
+      "precipitation": {
+        "name": "Precipitation intensity"
+      },
+      "rain": {
+        "name": "Rain intensity"
+      },
+      "snow": {
+        "name": "Snow intensity"
+      },
+      "precipitation_form": {
+        "name": "Precipitation form",
+        "state": {
+          "drizzle": "Drizzle",
+          "rain": "Rain",
+          "sleet": "Sleet",
+          "snow": "Snow",
+          "freezing_drizzle": "Freezing drizzle",
+          "freezing_rain": "Freezing rain",
+          "hail": "Hail",
+          "snow_grains": "Snow grains",
+          "ice_pellets": "Ice pellets"
+        }
+      },
+      "precipitation_probability": {
+        "name": "Precipitation probability"
+      },
+      "thunder_probability": {
+        "name": "Thunder probability"
+      },
+      "frost_probability": {
+        "name": "Frost probability"
+      },
+      "severe_frost_probability": {
+        "name": "Severe frost probability"
+      },
+      "weather_description": {
+        "name": "Weather",
+        "state": {
+          "symbol_1": "Clear",
+          "symbol_2": "Partly cloudy",
+          "symbol_3": "Cloudy",
+          "symbol_21": "Light showers",
+          "symbol_22": "Showers",
+          "symbol_23": "Heavy showers",
+          "symbol_31": "Light rain",
+          "symbol_32": "Rain",
+          "symbol_33": "Heavy rain",
+          "symbol_41": "Light snow showers",
+          "symbol_42": "Snow showers",
+          "symbol_43": "Heavy snow showers",
+          "symbol_51": "Light snowfall",
+          "symbol_52": "Snowfall",
+          "symbol_53": "Heavy snowfall",
+          "symbol_61": "Thundershowers",
+          "symbol_62": "Heavy thundershowers",
+          "symbol_63": "Thunder",
+          "symbol_64": "Heavy thunder",
+          "symbol_71": "Light sleet showers",
+          "symbol_72": "Sleet showers",
+          "symbol_73": "Heavy sleet showers",
+          "symbol_81": "Light sleet",
+          "symbol_82": "Sleet",
+          "symbol_83": "Heavy sleet",
+          "symbol_91": "Mist",
+          "symbol_92": "Fog"
+        }
+      },
+      "precipitation_3h": {
+        "name": "Precipitation next 3 h"
+      },
+      "precipitation_6h": {
+        "name": "Precipitation next 6 h"
+      },
+      "precipitation_12h": {
+        "name": "Precipitation next 12 h"
+      },
+      "precipitation_24h": {
+        "name": "Precipitation next 24 h"
+      },
+      "obs_temperature": {
+        "name": "Observed temperature"
+      },
+      "obs_humidity": {
+        "name": "Observed humidity"
+      },
+      "obs_dew_point": {
+        "name": "Observed dew point"
+      },
+      "obs_pressure": {
+        "name": "Observed pressure"
+      },
+      "obs_wind_speed": {
+        "name": "Observed wind speed"
+      },
+      "obs_wind_gust": {
+        "name": "Observed wind gust"
+      },
+      "obs_wind_direction": {
+        "name": "Observed wind direction"
+      },
+      "obs_precipitation_intensity": {
+        "name": "Observed precipitation intensity"
+      },
+      "obs_precipitation_1h": {
+        "name": "Observed precipitation 1 h"
+      },
+      "obs_snow_depth": {
+        "name": "Snow depth"
+      },
+      "obs_visibility": {
+        "name": "Visibility"
+      },
+      "obs_cloud_coverage": {
+        "name": "Observed cloud coverage"
+      },
+      "obs_weather": {
+        "name": "Observed weather"
+      },
+      "lightning_strikes": {
+        "name": "Lightning strikes"
+      },
+      "lightning_distance": {
+        "name": "Nearest lightning"
+      },
+      "lightning_latest": {
+        "name": "Latest lightning"
+      },
+      "sea_level": {
+        "name": "Sea level"
+      },
+      "sea_level_n2000": {
+        "name": "Sea level (N2000)"
+      }
+    }
+  }
+}
