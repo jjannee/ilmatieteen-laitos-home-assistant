@@ -72,6 +72,15 @@ Entiteettien tunnisteet alkavat `fmi`:llä, esim. `weather.fmi`, `sensor.fmi_rai
 Sääentiteetin tuulen yksikön voi vaihtaa m/s:ksi entiteetin asetuksista, koska Home
 Assistant käyttää sääentiteeteille järjestelmän oletusyksikköä (km/h).
 
+## Ylläpito
+
+- **Validate** (jokainen push ja joka maanantai): hassfest, HACS-tarkistus ja testit
+  uusinta Home Assistantia vastaan. Ajastettuna ajetaan lisäksi `scripts/live_check.py`,
+  joka tarkistaa Ilmatieteen laitoksen oikean rajapinnan (Helsingin koordinaateilla).
+- **Dependabot** päivittää GitHub-actionit viikoittain. Pienet päivitykset yhdistetään
+  automaattisesti, kun testit menevät läpi.
+- **Release**: kun manifestin versio nousee, GitHub-release ja tagi luodaan automaattisesti.
+
 ## Kehitys
 
 ```bash

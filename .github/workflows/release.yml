@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: version
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('custom_components/ilmatieteen_laitos_saa/manifest.json'))['version'])")
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+      # Release tehdään vain, jos tällä versiolla ei vielä ole tagia
+      - run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG on jo olemassa"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Joka maanantai klo 6.17 UTC: testit uusinta Home Assistantia vastaan
+    - cron: "17 6 * * 1"
 
 jobs:
   hassfest:
@@ -28,4 +31,17 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements_test.txt
+      - run: pip list | grep -i -E "^homeassistant |pytest-homeassistant"
       - run: pytest -q
+
+  live:
+    # Oikea Ilmatieteen laitoksen rajapinta: vain ajastettuna ja käsin
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements_test.txt
+      - run: python scripts/live_check.py
