@@ -4,7 +4,8 @@ Epävirallinen Home Assistant -integraatio, joka tuo Ilmatieteen laitoksen avoim
 sääennusteen ja havainnot Home Assistantiin.
 
 > Tämä ei ole Ilmatieteen laitoksen virallinen tuote. Data: Ilmatieteen laitos, avoin data,
-> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Integraation kuvake on
+> integraatiota varten tehty, eikä se ole Ilmatieteen laitoksen logo.
 
 ## Mitä integraatio tekee
 
