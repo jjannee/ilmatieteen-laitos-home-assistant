@@ -11,17 +11,30 @@ jobs:
     if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
+      # Päivityksen tyyppi PR:n otsikosta ("bump X from 5.1 to 5.2").
+      # Pääversion muutos jää hyväksyttäväksi.
       - id: meta
-        uses: dependabot/fetch-metadata@v2
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$TITLE" =~ from\ v?([0-9]+)[^\ ]*\ to\ v?([0-9]+) ]] \
+             && [ "${BASH_REMATCH[1]}" = "${BASH_REMATCH[2]}" ]; then
+            echo "minor=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "minor=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Otsikko: $TITLE"
+      - if: steps.meta.outputs.minor == 'true'
+        uses: actions/checkout@v5
+      - if: steps.meta.outputs.minor == 'true'
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: pip install -r requirements_test.txt
-      - run: pytest -q
-      # Pienet ja patch-päivitykset yhdistetään automaattisesti, kun testit menevät läpi.
-      # Pääversiopäivitykset jäävät hyväksyttäviksi.
-      - if: steps.meta.outputs.update-type != 'version-update:semver-major'
+      - if: steps.meta.outputs.minor == 'true'
+        run: pip install -r requirements_test.txt
+      - if: steps.meta.outputs.minor == 'true'
+        run: pytest -q
+      - if: steps.meta.outputs.minor == 'true'
         run: gh pr merge --squash --delete-branch "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
