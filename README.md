@@ -48,7 +48,7 @@ esimerkiksi apexcharts-cardilla ilman apusensoreita. Attribuuttia ei tallenneta
 tietokantaan.
 
 ```yaml
-- entity: sensor.helsinki_snow
+- entity: sensor.fmi_snow
   type: column
   data_generator: |
     return entity.attributes.forecast
@@ -66,8 +66,10 @@ tietokantaan.
    Ilmatieteen laitoksen paikannimeä. Lähin havaintoasema valitaan automaattisesti.
 4. Havaintoaseman, salamasäteen ja merivesisensorin voi vaihtaa integraation asetuksista.
 
-Entiteettien tunnisteet muodostetaan nimestä, esim. `weather.helsinki`,
-`sensor.helsinki_rain`, `sensor.helsinki_obs_temperature`.
+Entiteettien tunnisteet alkavat `fmi`:llä, esim. `weather.fmi`, `sensor.fmi_rain` ja
+`sensor.fmi_obs_temperature`. Tuulisensorit näytetään oletuksena yksikössä m/s.
+Sääentiteetin tuulen yksikön voi vaihtaa m/s:ksi entiteetin asetuksista, koska Home
+Assistant käyttää sääentiteeteille järjestelmän oletusyksikköä (km/h).
 
 ## Kehitys
 

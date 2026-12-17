@@ -123,6 +123,7 @@ AMOUNT = {
 WIND = {
     "device_class": SensorDeviceClass.WIND_SPEED,
     "native_unit_of_measurement": UnitOfSpeed.METERS_PER_SECOND,
+    "suggested_unit_of_measurement": UnitOfSpeed.METERS_PER_SECOND,
     "state_class": SensorStateClass.MEASUREMENT,
 }
 DIRECTION = {

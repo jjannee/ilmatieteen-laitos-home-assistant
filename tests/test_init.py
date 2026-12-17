@@ -43,7 +43,7 @@ async def test_setup_and_states(hass: HomeAssistant, mock_fmi) -> None:
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
-    weather = hass.states.get("weather.helsinki")
+    weather = hass.states.get("weather.fmi")
     assert weather is not None
     assert weather.state == "cloudy"  # lähin rivi 09Z
     assert weather.attributes["temperature"] == 2.2
@@ -51,37 +51,38 @@ async def test_setup_and_states(hass: HomeAssistant, mock_fmi) -> None:
     resp = await hass.services.async_call(
         "weather",
         "get_forecasts",
-        {"entity_id": "weather.helsinki", "type": "hourly"},
+        {"entity_id": "weather.fmi", "type": "hourly"},
         blocking=True,
         return_response=True,
     )
-    assert len(resp["weather.helsinki"]["forecast"]) == 4
+    assert len(resp["weather.fmi"]["forecast"]) == 4
     resp = await hass.services.async_call(
         "weather",
         "get_forecasts",
-        {"entity_id": "weather.helsinki", "type": "daily"},
+        {"entity_id": "weather.fmi", "type": "daily"},
         blocking=True,
         return_response=True,
     )
-    assert len(resp["weather.helsinki"]["forecast"]) == 1
+    assert len(resp["weather.fmi"]["forecast"]) == 1
 
-    rain = hass.states.get("sensor.helsinki_rain")
+    rain = hass.states.get("sensor.fmi_rain")
     assert rain.state == "0.0"
     assert rain.attributes["unit_of_measurement"] == "mm/h"
     assert rain.attributes["forecast"][0]["form"] == "rain"
     assert rain.attributes["friendly_name"] == "Helsinki Rain intensity"
-    assert hass.states.get("sensor.helsinki_snow").state == "0.0"
-    assert hass.states.get("sensor.helsinki_precipitation_form").state == "rain"
-    assert hass.states.get("sensor.helsinki_weather_description").state == "symbol_3"
-    assert hass.states.get("sensor.helsinki_temperature").attributes["forecast"]
-    assert hass.states.get("sensor.helsinki_obs_temperature").state == "2.1"
-    obs = hass.states.get("sensor.helsinki_obs_weather")
+    assert hass.states.get("sensor.fmi_wind_gust").attributes["unit_of_measurement"] == "m/s"
+    assert hass.states.get("sensor.fmi_snow").state == "0.0"
+    assert hass.states.get("sensor.fmi_precipitation_form").state == "rain"
+    assert hass.states.get("sensor.fmi_weather_description").state == "symbol_3"
+    assert hass.states.get("sensor.fmi_temperature").attributes["forecast"]
+    assert hass.states.get("sensor.fmi_obs_temperature").state == "2.1"
+    obs = hass.states.get("sensor.fmi_obs_weather")
     assert obs.state == "Sadetta edellisen tunnin aikana"
     assert obs.attributes["station"] == "Helsinki Kaisaniemi"
-    assert hass.states.get("sensor.helsinki_obs_snow_depth").state == "4.0"
-    assert hass.states.get("sensor.helsinki_lightning_strikes").state == "2"
-    assert hass.states.get("sensor.helsinki_sea_level").state == "22.0"
-    assert hass.states.get("sensor.helsinki_frost_probability").state == "unknown"
+    assert hass.states.get("sensor.fmi_obs_snow_depth").state == "4.0"
+    assert hass.states.get("sensor.fmi_lightning_strikes").state == "2"
+    assert hass.states.get("sensor.fmi_sea_level").state == "22.0"
+    assert hass.states.get("sensor.fmi_frost_probability").state == "unknown"
 
     assert await hass.config_entries.async_unload(entry.entry_id)
 
@@ -112,6 +113,6 @@ async def test_config_flow(hass: HomeAssistant, mock_fmi) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"][CONF_STATION_NAME] == "Helsinki-Vantaa lentoasema"
     await hass.async_block_till_done()
-    assert hass.states.get("sensor.helsinki_sea_level") is None or (
-        hass.states.get("sensor.helsinki_sea_level").state == "unavailable"
+    assert hass.states.get("sensor.fmi_sea_level") is None or (
+        hass.states.get("sensor.fmi_sea_level").state == "unavailable"
     )
