@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -41,7 +42,7 @@ async def async_get_config_entry_diagnostics(
         obs = data.observation.data
         result["observation"] = {
             "last_update_success": data.observation.last_update_success,
-            "station": vars(obs.station) if obs and obs.station else None,
+            "station": asdict(obs.station) if obs and obs.station else None,
             "values": obs.values if obs else None,
         }
     lightning = data.lightning.data
