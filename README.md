@@ -42,7 +42,7 @@ ennusteissa yleensä.
 
 ### Ennuste attribuutteina
 
-Sensoreissa `temperature`, `precipitation`, `rain`, `snow`, `precipitation_probability`
+Sensoreissa `temperature`, `humidity`, `precipitation`, `rain`, `snow`, `precipitation_probability`
 ja `sea_level` on `forecast`-attribuutti, jossa on seuraavat 48 tuntia muodossa
 `{datetime, value}` (sadesensoreissa lisäksi `form`). Näin ennusteen voi piirtää
 esimerkiksi apexcharts-cardilla ilman apusensoreita. Attribuuttia ei tallenneta

@@ -75,6 +75,7 @@ async def test_setup_and_states(hass: HomeAssistant, mock_fmi) -> None:
     assert hass.states.get("sensor.fmi_precipitation_form").state == "rain"
     assert hass.states.get("sensor.fmi_weather_description").state == "symbol_7"
     assert hass.states.get("sensor.fmi_temperature").attributes["forecast"]
+    assert hass.states.get("sensor.fmi_humidity").attributes["forecast"]
     assert hass.states.get("sensor.fmi_obs_temperature").state == "2.1"
     obs = hass.states.get("sensor.fmi_obs_weather")
     assert obs.state == "Sadetta edellisen tunnin aikana"

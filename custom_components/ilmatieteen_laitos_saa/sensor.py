@@ -158,7 +158,11 @@ FORECAST_SENSORS: tuple[ForecastSensorDescription, ...] = (
         key="dew_point", translation_key="dew_point", value_fn=_instant("DewPoint"), **TEMP
     ),
     ForecastSensorDescription(
-        key="humidity", translation_key="humidity", value_fn=_instant("Humidity", 0), **HUMIDITY
+        key="humidity",
+        translation_key="humidity",
+        value_fn=_instant("Humidity", 0),
+        forecast_key="Humidity",
+        **HUMIDITY,
     ),
     ForecastSensorDescription(
         key="pressure", translation_key="pressure", value_fn=_instant("Pressure"), **PRESSURE
