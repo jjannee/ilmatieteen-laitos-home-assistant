@@ -225,7 +225,7 @@ class HourlyForecast:
         return result
 
     def attribute_forecast(
-        self, when: datetime, hours: int, key: str, *, with_form: bool = False
+        self, when: datetime, hours: int | None, key: str, *, with_form: bool = False
     ) -> list[dict[str, Any]]:
         """Kevyt ennustelista sensorin attribuutiksi (apexcharts-card)."""
         items = []

@@ -62,6 +62,8 @@ class ForecastSensorDescription(SensorEntityDescription):
     value_fn: Callable[[HourlyForecast, datetime], Any]
     forecast_key: str | None = None
     forecast_with_form: bool = False
+    # None = koko ennuste
+    forecast_hours: int | None = ATTRIBUTE_FORECAST_HOURS
 
 
 def _instant(param: str, digits: int = 1) -> Callable[[HourlyForecast, datetime], Any]:
@@ -146,6 +148,7 @@ FORECAST_SENSORS: tuple[ForecastSensorDescription, ...] = (
         translation_key="temperature",
         value_fn=_instant("Temperature"),
         forecast_key="Temperature",
+        forecast_hours=None,
         **TEMP,
     ),
     ForecastSensorDescription(
@@ -435,7 +438,7 @@ class FmiForecastSensor(FmiSensor):
         if self.entity_description.forecast_key:
             attrs["forecast"] = hf.attribute_forecast(
                 dt_util.utcnow(),
-                ATTRIBUTE_FORECAST_HOURS,
+                self.entity_description.forecast_hours,
                 self.entity_description.forecast_key,
                 with_form=self.entity_description.forecast_with_form,
             )

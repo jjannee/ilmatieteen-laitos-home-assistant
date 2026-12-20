@@ -63,3 +63,10 @@ def test_ha_forecasts() -> None:
     assert daily[0]["native_templow"] == 2.24
     attr = hf.attribute_forecast(NOW, 48, "rain", with_form=True)
     assert attr[0] == {"datetime": "2026-12-17T08:00:00+00:00", "value": 0.0, "form": "rain"}
+
+
+def test_attribute_forecast_limit() -> None:
+    hf = HourlyForecast(parse_forecast(load("forecast.xml")))
+    full = hf.attribute_forecast(NOW, None, "Temperature")
+    assert len(full) == len(hf.from_now(NOW))
+    assert len(hf.attribute_forecast(NOW, 1, "Temperature")) == 1
