@@ -208,6 +208,14 @@ FORECAST_SENSORS: tuple[ForecastSensorDescription, ...] = (
         **INTENSITY,
     ),
     ForecastSensorDescription(
+        key="sleet",
+        translation_key="sleet",
+        value_fn=_hourly("sleet"),
+        forecast_key="sleet",
+        forecast_with_form=True,
+        **INTENSITY,
+    ),
+    ForecastSensorDescription(
         key="snow",
         translation_key="snow",
         value_fn=_hourly("snow"),

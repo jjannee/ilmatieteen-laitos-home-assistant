@@ -18,13 +18,14 @@ NOW = datetime(2026, 12, 17, 8, 40, tzinfo=UTC)
 
 
 def test_split_precipitation() -> None:
-    assert split_precipitation(1.0, 1, 2) == (1.0, 0.0)
-    assert split_precipitation(1.0, 3, 2) == (0.0, 1.0)
-    assert split_precipitation(1.0, 2, 0) == (0.5, 0.5)
-    assert split_precipitation(1.0, None, 5) == (1.0, 0.0)
-    assert split_precipitation(1.0, None, -5) == (0.0, 1.0)
-    assert split_precipitation(0.0, 3, -5) == (0.0, 0.0)
-    assert split_precipitation(None, 3, -5) == (0.0, 0.0)
+    assert split_precipitation(1.0, 1, 2) == (1.0, 0.0, 0.0)
+    assert split_precipitation(1.0, 3, 2) == (0.0, 0.0, 1.0)
+    assert split_precipitation(1.0, 2, 0) == (0.0, 1.0, 0.0)
+    assert split_precipitation(1.0, None, 5) == (1.0, 0.0, 0.0)
+    assert split_precipitation(1.0, None, -5) == (0.0, 0.0, 1.0)
+    assert split_precipitation(1.0, None, 0) == (0.0, 1.0, 0.0)
+    assert split_precipitation(0.0, 3, -5) == (0.0, 0.0, 0.0)
+    assert split_precipitation(None, 3, -5) == (0.0, 0.0, 0.0)
 
 
 def test_precipitation_shifted_to_hour_start() -> None:

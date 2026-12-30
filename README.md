@@ -16,8 +16,8 @@ sääennusteen ja havainnot Home Assistantiin.
 - **Sääentiteetti**: tunti- ja päiväennuste noin 9 vuorokaudeksi. Mukana sateen
   todennäköisyys, puuskat, tuntuu kuin -lämpötila ja kastepiste.
 - **Sensorit ennusteen nykyhetkestä**: lämpötila, tuntuu kuin, kastepiste, kosteus,
-  ilmanpaine, tuuli, puuskat, pilvisyys, sateen intensiteetti, **vesisade** ja **lumisade**
-  (mm/h), sateen olomuoto, sateen ja ukkosen todennäköisyys, halla, sääkuvaus sekä
+  ilmanpaine, tuuli, puuskat, pilvisyys, sateen intensiteetti, **vesisade**, **räntäsade** ja
+  **lumisade** (mm/h), sateen olomuoto, sateen ja ukkosen todennäköisyys, halla, sääkuvaus sekä
   sademäärä seuraavien 3, 6, 12 ja 24 tunnin aikana.
 - **Havainnot** valitulta havaintoasemalta: lämpötila, kosteus, kastepiste, paine, tuuli,
   sateen intensiteetti, tunnin sademäärä, lumensyvyys, näkyvyys, pilvisyys ja havaittu sää.
@@ -32,16 +32,20 @@ näyttävät edellisen onnistuneen haun tietoja. Ennustetta ja merivedenkorkeutt
 enintään 2 tuntia, havaintoja tunnin ja salamatietoja 15 minuuttia. Vasta sen jälkeen
 entiteetit muuttuvat tilaan `unavailable`. Katkon alku ja loppu kirjataan lokiin.
 
-### Vesi- ja lumisade
+### Vesi-, räntä- ja lumisade
 
 Sademäärä (`Precipitation1h`) jaetaan sateen olomuodon (`PrecipitationForm`, kun sataa,
 muuten `PotentialPrecipitationForm`) mukaan:
 
-| Olomuoto | Vesisade | Lumisade |
-|---|---|---|
-| tihku, vesi, jäätävä tihku/sade, rakeet | koko määrä | 0 |
-| lumi, lumijyväset, jääjyväset | 0 | koko määrä |
-| räntä | puolet | puolet |
+| Olomuoto | Vesisade | Räntäsade | Lumisade |
+|---|---|---|---|
+| tihku, vesi, jäätävä tihku/sade, rakeet | koko määrä | 0 | 0 |
+| räntä | 0 | koko määrä | 0 |
+| lumi, lumijyväset, jääjyväset | 0 | 0 | koko määrä |
+
+Jos olomuotoa ei ole, se päätellään lämpötilasta: vähintään +1 °C vesisade, enintään −1 °C
+lumisade ja siltä väliltä räntäsade. Koska jokainen tunti on kokonaan yhdessä sensorissa,
+sarjat voi piirtää apexcharts-cardilla omina pylväinään ja omilla väreillään.
 
 FMI:n `Precipitation1h` on edeltävän tunnin kertymä. Integraatio kohdistaa sen tunnin
 alkuun, eli tunnin 12:00 arvo tarkoittaa sadetta klo 12–13, kuten Home Assistantin
@@ -49,7 +53,7 @@ ennusteissa yleensä.
 
 ### Ennuste attribuutteina
 
-Sensoreissa `temperature`, `humidity`, `precipitation`, `rain`, `snow`, `precipitation_probability`
+Sensoreissa `temperature`, `humidity`, `precipitation`, `rain`, `sleet`, `snow`, `precipitation_probability`
 ja `sea_level` on `forecast`-attribuutti, jossa on seuraavat 48 tuntia
 (lämpötilassa koko ennuste, noin 10 vrk) muodossa `{datetime, value}` (sadesensoreissa lisäksi `form`). Näin ennusteen voi piirtää
 esimerkiksi apexcharts-cardilla ilman apusensoreita. Attribuuttia ei tallenneta

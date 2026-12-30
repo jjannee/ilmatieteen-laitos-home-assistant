@@ -41,25 +41,26 @@ def precipitation_form_key(row: dict[str, Any] | None) -> str | None:
 
 def split_precipitation(
     amount: float | None, form: int | None, temperature: float | None
-) -> tuple[float, float]:
-    """Jaa sademäärä vesi- ja lumisateeseen (mm).
+) -> tuple[float, float, float]:
+    """Jaa sademäärä vesisateeseen, räntään ja lumisateeseen (mm).
 
-    Räntä jaetaan puoliksi. Jos olomuotoa ei tiedetä, päätellään lämpötilasta.
+    Koko määrä menee aina yhteen osaan. Jos olomuotoa ei tiedetä, se päätellään
+    lämpötilasta: vähintään +1 °C vesi, enintään −1 °C lumi, muuten räntä.
     """
     if not amount:
-        return 0.0, 0.0
+        return 0.0, 0.0, 0.0
     if form in RAIN_FORMS:
-        return amount, 0.0
+        return amount, 0.0, 0.0
     if form in SNOW_FORMS:
-        return 0.0, amount
+        return 0.0, 0.0, amount
     if form in SLEET_FORMS:
-        return amount / 2, amount / 2
+        return 0.0, amount, 0.0
     if temperature is not None:
         if temperature >= 1.0:
-            return amount, 0.0
+            return amount, 0.0, 0.0
         if temperature <= -1.0:
-            return 0.0, amount
-    return amount / 2, amount / 2
+            return 0.0, 0.0, amount
+    return 0.0, amount, 0.0
 
 
 def smart_symbol(row: dict[str, Any] | None) -> tuple[int, bool] | None:
@@ -122,12 +123,13 @@ class HourlyForecast:
             precip = nxt.get("Precipitation1h") if nxt else None
             form = precipitation_form(nxt) if nxt else None
             temp = nxt.get("Temperature") if nxt else row.get("Temperature")
-            rain, snow = split_precipitation(precip, form, temp)
+            rain, sleet, snow = split_precipitation(precip, form, temp)
             self.hours.append(
                 {
                     **row,
                     "precipitation": precip,
                     "rain": rain if precip is not None else None,
+                    "sleet": sleet if precip is not None else None,
                     "snow": snow if precip is not None else None,
                     "form": form,
                     # Säämerkki ja sademäärä samalta riviltä, jolloin ne

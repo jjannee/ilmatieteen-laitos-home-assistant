@@ -69,6 +69,9 @@
       "rain": {
         "name": "Vesisade"
       },
+      "sleet": {
+        "name": "Räntäsade"
+      },
       "snow": {
         "name": "Lumisade"
       },
