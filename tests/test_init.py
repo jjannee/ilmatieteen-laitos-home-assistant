@@ -127,3 +127,42 @@ async def test_config_flow(hass: HomeAssistant, mock_fmi) -> None:
     assert hass.states.get("sensor.fmi_sea_level") is None or (
         hass.states.get("sensor.fmi_sea_level").state == "unavailable"
     )
+
+
+@pytest.mark.freeze_time(NOW)
+async def test_failed_fetch_keeps_previous_data(hass: HomeAssistant, mock_fmi) -> None:
+    """Lyhyt katko ei tee entiteeteistä tilaa unavailable, pitkä tekee."""
+    from datetime import timedelta
+    from unittest.mock import patch
+
+    from custom_components.ilmatieteen_laitos_saa.api import FmiError
+
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data.forecast
+
+    async def failing_get(self, query, **params):
+        raise FmiError("Yhteys Ilmatieteen laitokseen epäonnistui")
+
+    with patch(
+        "custom_components.ilmatieteen_laitos_saa.api.FmiClient._get", new=failing_get
+    ):
+        await coordinator.async_refresh()
+        await hass.async_block_till_done()
+        assert coordinator.last_update_success
+        assert hass.states.get("weather.fmi").state == "cloudy"
+        assert hass.states.get("sensor.fmi_temperature").state != "unavailable"
+
+        coordinator.last_success -= coordinator.grace + timedelta(minutes=1)
+        await coordinator.async_refresh()
+        await hass.async_block_till_done()
+        assert not coordinator.last_update_success
+        assert hass.states.get("weather.fmi").state == "unavailable"
+
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("weather.fmi").state == "cloudy"
+
+    assert await hass.config_entries.async_unload(entry.entry_id)

@@ -25,6 +25,13 @@ sääennusteen ja havainnot Home Assistantiin.
   viimeisen tunnin ajalta.
 - **Merivedenkorkeus** (teoreettinen keskivesi ja N2000) sekä 48 tunnin ennuste.
 
+### Katkot
+
+Jos haku epäonnistuu esimerkiksi verkkokatkon tai rajapinnan häiriön takia, entiteetit
+näyttävät edellisen onnistuneen haun tietoja. Ennustetta ja merivedenkorkeutta käytetään
+enintään 2 tuntia, havaintoja tunnin ja salamatietoja 15 minuuttia. Vasta sen jälkeen
+entiteetit muuttuvat tilaan `unavailable`. Katkon alku ja loppu kirjataan lokiin.
+
 ### Vesi- ja lumisade
 
 Sademäärä (`Precipitation1h`) jaetaan sateen olomuodon (`PrecipitationForm`, kun sataa,

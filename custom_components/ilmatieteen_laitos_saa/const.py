@@ -26,6 +26,14 @@ OBSERVATION_INTERVAL: Final = timedelta(minutes=10)
 LIGHTNING_INTERVAL: Final = timedelta(minutes=5)
 SEA_LEVEL_INTERVAL: Final = timedelta(minutes=30)
 
+# Kuinka kauan viimeisin onnistunut haku pidetään voimassa, jos haku epäonnistuu
+# (lyhyt verkkokatko tai rajapinnan häiriö). Tämän jälkeen entiteetit muuttuvat
+# tilaan unavailable.
+FORECAST_GRACE: Final = timedelta(hours=2)
+OBSERVATION_GRACE: Final = timedelta(hours=1)
+LIGHTNING_GRACE: Final = timedelta(minutes=15)
+SEA_LEVEL_GRACE: Final = timedelta(hours=2)
+
 # Ennusteen pituus (meteorologin muokkaama ennuste ulottuu noin 10 vrk:n päähän)
 FORECAST_DAYS: Final = 10
 # Sensoreiden forecast-attribuutin pituus (tuntia)
